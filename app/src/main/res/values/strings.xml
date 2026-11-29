@@ -1,0 +1,140 @@
+<resources>
+    <string name="app_name">Fame Cam</string>
+
+    <!-- Permissions -->
+    <string name="permission_title">Camera Access</string>
+    <string name="permission_rationale">Fame Cam needs access to your camera to capture crisp photos and smooth videos with zero shutter lag.</string>
+    <string name="permission_grant">Enable Camera</string>
+    <string name="permission_open_settings">Open Settings</string>
+    <string name="permission_denied_title">Camera is off</string>
+    <string name="permission_denied_rationale">Turn on camera access in system settings to start shooting.</string>
+    <string name="permission_microphone_rationale">Microphone access lets Fame Cam record sound with your video.</string>
+    <string name="permission_microphone_grant">Enable Microphone</string>
+    <string name="permission_not_now">Not now</string>
+
+    <!-- Capture modes -->
+    <string name="mode_photo">PHOTO</string>
+    <string name="mode_video">VIDEO</string>
+    <string name="mode_portrait">PORTRAIT</string>
+    <string name="mode_raw">RAW</string>
+
+    <!-- Viewfinder chrome -->
+    <string name="viewfinder_telemetry_separator">·</string>
+    <string name="viewfinder_iso_auto">ISO Auto</string>
+    <string name="viewfinder_iso_format">ISO %1$d</string>
+    <string name="viewfinder_wb_format">%1$dK</string>
+    <string name="viewfinder_focal_format">%1$smm</string>
+    <string name="viewfinder_shutter_format">1/%1$d</string>
+    <string name="viewfinder_aperture_format">f/%1$s</string>
+    <string name="viewfinder_ev_format">EV %1$s</string>
+    <string name="viewfinder_ultra_hdr">ULTRA HDR</string>
+    <string name="viewfinder_hdr">HDR</string>
+    <string name="viewfinder_focus_locked">AE/AF LOCK</string>
+    <string name="viewfinder_saving">Developing…</string>
+    <string name="viewfinder_saved">Saved to Film Roll</string>
+    <string name="viewfinder_save_failed">Couldn\'t save frame</string>
+    <string name="viewfinder_recording_format">REC %1$s</string>
+    <string name="viewfinder_timer_off">Off</string>
+    <string name="viewfinder_timer_seconds">%1$ds</string>
+    <string name="viewfinder_flash_off">Off</string>
+    <string name="viewfinder_flash_on">On</string>
+    <string name="viewfinder_flash_auto">Auto</string>
+    <string name="viewfinder_grid_off">No grid</string>
+    <string name="viewfinder_grid_thirds">Thirds</string>
+    <string name="viewfinder_grid_golden">Golden</string>
+
+    <!-- Film stock / recipe selector -->
+    <string name="film_stock_label">FILM STOCK</string>
+    <string name="film_stock_none">Natural</string>
+    <string name="film_recipe_active">Active recipe</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_shutter_photo">Take photo</string>
+    <string name="cd_shutter_video_start">Start recording</string>
+    <string name="cd_shutter_video_stop">Stop recording</string>
+    <string name="cd_pause_recording">Pause recording</string>
+    <string name="cd_resume_recording">Resume recording</string>
+    <string name="cd_switch_camera">Switch camera</string>
+    <string name="cd_open_gallery">Open Film Roll</string>
+    <string name="cd_flash">Flash mode</string>
+    <string name="cd_timer">Shutter timer</string>
+    <string name="cd_grid">Composition grid</string>
+    <string name="cd_settings">Camera settings</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_favorite">Favorite</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_recipe_book">Open Recipe Book</string>
+    <string name="cd_focal_length">Focal length</string>
+    <string name="cd_exposure_compensation">Exposure compensation</string>
+
+    <!-- Film Roll -->
+    <string name="film_roll_title">Film Roll</string>
+    <string name="film_roll_subtitle">Every frame, developed.</string>
+    <string name="film_roll_empty_title">No frames yet</string>
+    <string name="film_roll_empty_body">Shoot your first photo and it will show up here.</string>
+    <string name="film_roll_frame_count">%1$d frames</string>
+    <string name="film_roll_filter_all">All</string>
+    <string name="film_roll_filter_photos">Photos</string>
+    <string name="film_roll_filter_videos">Videos</string>
+    <string name="film_roll_filter_favorites">Favorites</string>
+    <string name="film_roll_select">Select</string>
+    <string name="film_roll_selected_count">%1$d selected</string>
+    <string name="film_roll_delete_confirm_title">Delete frames?</string>
+    <string name="film_roll_delete_confirm_body">This can\'t be undone.</string>
+
+    <!-- Photo Detail -->
+    <string name="photo_detail_title">Frame</string>
+    <string name="photo_detail_info">Info</string>
+    <string name="photo_detail_exif_camera">Camera</string>
+    <string name="photo_detail_exif_lens">Lens</string>
+    <string name="photo_detail_exif_iso">ISO</string>
+    <string name="photo_detail_exif_shutter">Shutter</string>
+    <string name="photo_detail_exif_aperture">Aperture</string>
+    <string name="photo_detail_exif_focal">Focal length</string>
+    <string name="photo_detail_exif_wb">White balance</string>
+    <string name="photo_detail_exif_size">Size</string>
+    <string name="photo_detail_exif_taken">Captured</string>
+    <string name="photo_detail_recipe_used">Recipe</string>
+    <string name="photo_detail_save_recipe">Save as recipe</string>
+    <string name="photo_detail_share">Share</string>
+    <string name="photo_detail_delete">Delete</string>
+    <string name="photo_detail_unavailable">This frame is no longer available.</string>
+
+    <!-- Recipe Book -->
+    <string name="recipe_book_title">Recipe Book</string>
+    <string name="recipe_book_subtitle">Looks you love, one tap away.</string>
+    <string name="recipe_book_empty_title">No recipes yet</string>
+    <string name="recipe_book_empty_body">Save a look from the viewfinder or any frame to reuse it later.</string>
+    <string name="recipe_book_new">New recipe</string>
+    <string name="recipe_book_apply">Use recipe</string>
+    <string name="recipe_book_edit">Edit</string>
+    <string name="recipe_book_duplicate">Duplicate</string>
+    <string name="recipe_book_delete">Delete recipe</string>
+    <string name="recipe_book_name_hint">Recipe name</string>
+    <string name="recipe_book_save">Save recipe</string>
+    <string name="recipe_book_builtin">Built-in</string>
+    <string name="recipe_book_custom">Yours</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_capture">CAPTURE</string>
+    <string name="settings_section_viewfinder">VIEWFINDER</string>
+    <string name="settings_section_storage">STORAGE</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_ultra_hdr">Ultra HDR</string>
+    <string name="settings_ultra_hdr_desc">Capture gain-mapped JPEGs with brighter highlights where supported.</string>
+    <string name="settings_save_location">Save location</string>
+    <string name="settings_save_location_value">Pictures/Fame Cam</string>
+    <string name="settings_geotag">Embed location</string>
+    <string name="settings_geotag_desc">Write GPS coordinates into photo EXIF data.</string>
+    <string name="settings_shutter_sound">Shutter sound</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_default_grid">Default grid</string>
+    <string name="settings_show_telemetry">Show telemetry strip</string>
+    <string name="settings_mirror_selfie">Mirror front camera</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_about_tagline">A film camera for your phone.</string>
+</resources>
