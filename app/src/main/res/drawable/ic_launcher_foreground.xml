@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle drop shadow under rangefinder body -->
+    <path
+        android:fillColor="#4D000000"
+        android:pathData="M29,39 h50 a8,8 0 0 1 8,8 v26 a8,8 0 0 1 -8,8 h-50 a8,8 0 0 1 -8,-8 v-26 a8,8 0 0 1 8,-8 z" />
+
+    <!-- Rangefinder top deck bevel (left viewfinder bump) -->
+    <path android:pathData="M31,32 h14 a3,3 0 0 1 3,3 v3 h-20 v-3 a3,3 0 0 1 3,-3 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="28"
+                android:startY="32"
+                android:endX="48"
+                android:endY="38"
+                android:type="linear">
+                <item android:color="#3A3D4A" android:offset="0.0" />
+                <item android:color="#22242D" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Shutter release button on top right -->
+    <path
+        android:fillColor="#FF7E5F"
+        android:pathData="M67,33.5 h8 a2,2 0 0 1 2,2 v2.5 h-12 v-2.5 a2,2 0 0 1 2,-2 z" />
+
+    <!-- Main anodized rangefinder camera body -->
+    <path
+        android:pathData="M28,36 h52 a8,8 0 0 1 8,8 v25 a8,8 0 0 1 -8,8 h-52 a8,8 0 0 1 -8,-8 v-25 a8,8 0 0 1 8,-8 z"
+        android:strokeWidth="1"
+        android:strokeColor="#33FFFFFF">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="20"
+                android:startY="36"
+                android:endX="88"
+                android:endY="77"
+                android:type="linear">
+                <item android:color="#2B2E38" android:offset="0.0" />
+                <item android:color="#191B22" android:offset="0.52" />
+                <item android:color="#111218" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Top rangefinder optical window (left) -->
+    <path
+        android:fillColor="#101218"
+        android:strokeWidth="0.9"
+        android:strokeColor="#4DFFFFFF"
+        android:pathData="M27,42 h8 a2,2 0 0 1 2,2 v4 a2,2 0 0 1 -2,2 h-8 a2,2 0 0 1 -2,-2 v-4 a2,2 0 0 1 2,-2 z" />
+
+    <!-- Iconic red/coral rangefinder signature dot (right) -->
+    <path
+        android:fillColor="#E04B3A"
+        android:pathData="M78,43.5 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+
+    <!-- Outer Sunset-Amber metallic lens barrel ring -->
+    <path
+        android:pathData="M54,56.5 m-16.5,0 a16.5,16.5 0 1,0 33,0 a16.5,16.5 0 1,0 -33,0"
+        android:strokeWidth="2.4"
+        android:fillColor="#121319">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="38"
+                android:startY="40"
+                android:endX="70"
+                android:endY="73"
+                android:type="linear">
+                <item android:color="#FEB47B" android:offset="0.0" />
+                <item android:color="#FF7E5F" android:offset="0.5" />
+                <item android:color="#C43426" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner machined lens bezel -->
+    <path
+        android:fillColor="#090A0F"
+        android:strokeWidth="0.9"
+        android:strokeColor="#38FFFFFF"
+        android:pathData="M54,56.5 m-12.6,0 a12.6,12.6 0 1,0 25.2,0 a12.6,12.6 0 1,0 -25.2,0" />
+
+    <!-- Multi-coated optical glass element -->
+    <path android:pathData="M54,56.5 m-9.8,0 a9.8,9.8 0 1,0 19.6,0 a9.8,9.8 0 1,0 -19.6,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="51"
+                android:centerY="53"
+                android:gradientRadius="12"
+                android:type="radial">
+                <item android:color="#3A4B72" android:offset="0.0" />
+                <item android:color="#192136" android:offset="0.52" />
+                <item android:color="#090B12" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner aperture pupil -->
+    <path
+        android:fillColor="#05060A"
+        android:pathData="M54,56.5 m-4.4,0 a4.4,4.4 0 1,0 8.8,0 a4.4,4.4 0 1,0 -8.8,0" />
+
+    <!-- Primary optical specular crescent highlight -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M48.5,51.2 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+
+    <!-- Secondary warm amber lens coating reflection -->
+    <path
+        android:fillColor="#B3FEB47B"
+        android:pathData="M58.4,61.0 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+</vector>
