@@ -79,7 +79,9 @@ class FameCamViewModel(
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(withGrade(FameCamUiState()))
+    private val _uiState = MutableStateFlow(
+        withGrade(FameCamUiState(hasOrientationSensor = sensorLevelProvider.isAvailable))
+    )
     val uiState: StateFlow<FameCamUiState> = _uiState.asStateFlow()
 
     private val _effects = Channel<FameCamEffect>(capacity = Channel.BUFFERED)

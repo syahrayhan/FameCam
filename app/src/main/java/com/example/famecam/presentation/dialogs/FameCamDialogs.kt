@@ -167,8 +167,13 @@ private fun SettingsSheet(
             )
             ToggleRow(
                 title = "Ultra HDR",
-                subtitle = "Gain-mapped JPEGs with brighter highlights",
-                checked = s.ultraHdr,
+                subtitle = if (uiState.capabilities.supportsUltraHdr) {
+                    "Gain-mapped JPEGs with brighter highlights"
+                } else {
+                    "Requires Android 14+ · standard JPEG active"
+                },
+                checked = s.ultraHdr && uiState.capabilities.supportsUltraHdr,
+                enabled = uiState.capabilities.supportsUltraHdr,
                 onChecked = { v -> onIntent(FameCamIntent.UpdateSettings { it.copy(ultraHdr = v) }) }
             )
             ToggleRow(
@@ -937,7 +942,8 @@ private fun ToggleRow(
     title: String,
     checked: Boolean,
     onChecked: (Boolean) -> Unit,
-    subtitle: String? = null
+    subtitle: String? = null,
+    enabled: Boolean = true
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -945,12 +951,16 @@ private fun ToggleRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = title, style = MaterialTheme.typography.titleSmall, color = FameColors.InkPrimary)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (enabled) FameColors.InkPrimary else FameColors.InkMuted
+            )
             if (subtitle != null) {
                 Text(text = subtitle, style = MaterialTheme.typography.bodySmall, color = FameColors.InkMuted)
             }
         }
-        Switch(checked = checked, onCheckedChange = onChecked, colors = fameSwitchColors())
+        Switch(checked = checked, onCheckedChange = onChecked, enabled = enabled, colors = fameSwitchColors())
     }
 }
 

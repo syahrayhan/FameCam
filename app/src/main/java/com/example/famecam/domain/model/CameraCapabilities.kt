@@ -13,11 +13,18 @@ data class CameraCapabilities(
     val exposureIndexMin: Int = 0,
     val exposureIndexMax: Int = 0,
     val exposureStepEv: Float = 0.1f,
-    val isZeroShutterLagSupported: Boolean = false
+    val isZeroShutterLagSupported: Boolean = false,
+    val supportsManualSensor: Boolean = false,
+    val supportsManualFocus: Boolean = false,
+    val supportsUltraHdr: Boolean = false,
+    val isHistogramSupported: Boolean = true
 ) {
     val canSwitchLens: Boolean
         get() = hasBackCamera && hasFrontCamera
 
     val supportsExposureCompensation: Boolean
         get() = exposureIndexMin < exposureIndexMax
+
+    val supportsZoom: Boolean
+        get() = maxZoomRatio > minZoomRatio + 0.05f
 }

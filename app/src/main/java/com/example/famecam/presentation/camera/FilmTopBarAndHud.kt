@@ -301,7 +301,7 @@ private fun TelemetryRow(uiState: FameCamUiState, onIntent: (FameCamIntent) -> U
     ) {
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             TelemetryPill(
-                showUltraHdr = uiState.settings.ultraHdr,
+                showUltraHdr = uiState.settings.ultraHdr && uiState.capabilities.supportsUltraHdr,
                 summary = uiState.telemetrySummary
             )
         }

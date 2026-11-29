@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -704,8 +705,8 @@ private fun ColumnScope.ProToolsPanel(uiState: FameCamUiState, onIntent: (FameCa
             ) {
                 when (current) {
                     ProToolTab.COMPOSE -> ComposeTab(uiState.proTools, onIntent)
-                    ProToolTab.EXPOSURE -> ExposureTab(uiState.proTools, onIntent)
-                    ProToolTab.FOCUS -> FocusTab(uiState.proTools, onIntent)
+                    ProToolTab.EXPOSURE -> ExposureTab(uiState, onIntent)
+                    ProToolTab.FOCUS -> FocusTab(uiState, onIntent)
                     ProToolTab.LIGHT -> LightTab(uiState.proTools, onIntent)
                     ProToolTab.LEVEL -> LevelTab(uiState, onIntent)
                     ProToolTab.CAPTURE -> CaptureTab(uiState.proTools, onIntent)
@@ -804,7 +805,16 @@ private fun ColumnScope.ComposeTab(p: ProToolsConfig, onIntent: (FameCamIntent) 
 // ── Exposure ─────────────────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun ColumnScope.ExposureTab(p: ProToolsConfig, onIntent: (FameCamIntent) -> Unit) {
+private fun ColumnScope.ExposureTab(uiState: FameCamUiState, onIntent: (FameCamIntent) -> Unit) {
+    val p = uiState.proTools
+    val caps = uiState.capabilities
+    if (!caps.supportsManualSensor) {
+        Text(
+            text = "Device camera uses auto-exposure hardware · manual ISO/Shutter simulated in grade.",
+            style = MaterialTheme.typography.bodySmall,
+            color = FameColors.WarningAmber
+        )
+    }
     FilmToggleRow("Auto ISO", p.isoAuto, { v -> pro(onIntent) { it.copy(isoAuto = v) } }, caption = "Sensor picks sensitivity")
     FilmToggleRow("Auto shutter", p.shutterAuto, { v -> pro(onIntent) { it.copy(shutterAuto = v) } }, caption = "Camera picks shutter speed")
     FilmToggleRow("AE / AF lock", p.aeAfLock, { v -> pro(onIntent) { it.copy(aeAfLock = v) } }, caption = "Hold exposure and focus")
@@ -816,7 +826,7 @@ private fun ColumnScope.ExposureTab(p: ProToolsConfig, onIntent: (FameCamIntent)
         }
     }
     FilmToggleRow("Split metering", p.splitMetering, { v -> pro(onIntent) { it.copy(splitMetering = v) } }, caption = "Drag F (focus) and M (meter) independently")
-    ProGroup("Histogram") {
+    ProGroup(if (caps.isHistogramSupported) "Histogram" else "Histogram (unavailable on this camera)") {
         ChipScroller {
             HistogramMode.entries.forEach { m ->
                 FilmChip(m.label, p.histogramMode == m, { pro(onIntent) { it.copy(histogramMode = m) } }, mono = true)
@@ -828,7 +838,16 @@ private fun ColumnScope.ExposureTab(p: ProToolsConfig, onIntent: (FameCamIntent)
 // ── Focus ────────────────────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun ColumnScope.FocusTab(p: ProToolsConfig, onIntent: (FameCamIntent) -> Unit) {
+private fun ColumnScope.FocusTab(uiState: FameCamUiState, onIntent: (FameCamIntent) -> Unit) {
+    val p = uiState.proTools
+    val supportsMf = uiState.capabilities.supportsManualFocus
+    if (!supportsMf) {
+        Text(
+            text = "Fixed-focus lens · hardware manual focus distance unavailable.",
+            style = MaterialTheme.typography.bodySmall,
+            color = FameColors.WarningAmber
+        )
+    }
     ProGroup("Autofocus") {
         ChipScroller {
             AfMode.entries.forEach { m ->
@@ -837,12 +856,16 @@ private fun ColumnScope.FocusTab(p: ProToolsConfig, onIntent: (FameCamIntent) ->
         }
     }
     FilmLabeledSlider(
-        label = if (p.afMode == AfMode.MF) "Manual focus" else "Manual focus (select MF)",
+        label = when {
+            !supportsMf -> "Manual focus (unsupported on lens)"
+            p.afMode == AfMode.MF -> "Manual focus"
+            else -> "Manual focus (select MF)"
+        },
         valueText = "${p.manualFocus}",
         value = p.manualFocus.toFloat(),
         onValueChange = { v -> pro(onIntent) { it.copy(manualFocus = v.roundToInt()) } },
         valueRange = 0f..100f,
-        enabled = p.afMode == AfMode.MF
+        enabled = supportsMf && p.afMode == AfMode.MF
     )
     FilmToggleRow("Focus peaking", p.focusPeaking, { v -> pro(onIntent) { it.copy(focusPeaking = v) } }, caption = "Highlight in-focus edges")
     if (p.focusPeaking) {
@@ -907,6 +930,13 @@ private fun ColumnScope.LightTab(p: ProToolsConfig, onIntent: (FameCamIntent) ->
 @Composable
 private fun ColumnScope.LevelTab(uiState: FameCamUiState, onIntent: (FameCamIntent) -> Unit) {
     val p = uiState.proTools
+    if (!uiState.hasOrientationSensor) {
+        Text(
+            text = "Orientation sensor unavailable on this device · using manual trim.",
+            style = MaterialTheme.typography.bodySmall,
+            color = FameColors.WarningAmber
+        )
+    }
     FilmToggleRow("Virtual horizon", p.virtualHorizon, { v -> pro(onIntent) { it.copy(virtualHorizon = v) } }, caption = "2-axis roll + pitch level")
     FilmToggleRow("Flat-lay level", p.flatLevel, { v -> pro(onIntent) { it.copy(flatLevel = v) } }, caption = "Crosshair for top-down shots")
     FilmLabeledSlider(

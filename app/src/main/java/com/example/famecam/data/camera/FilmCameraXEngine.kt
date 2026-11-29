@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraMetadata
 import android.hardware.camera2.CaptureRequest
+import android.os.Build
 import android.util.Size
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraControl
@@ -182,7 +183,8 @@ class FilmCameraXEngine(
                 _histogram.value = HistogramData.EMPTY
             }
             activeCamera = camera.first
-            publishCapabilities(camera.first, hasBack, hasFront, zslSupported)
+            val histogramSupported = !enableHistogramAnalysis || camera.second
+            publishCapabilities(camera.first, hasBack, hasFront, zslSupported, histogramSupported)
         }
     }
 
@@ -205,13 +207,30 @@ class FilmCameraXEngine(
         return provider.bindToLifecycle(owner, selector, preview, capture) to false
     }
 
-    private fun publishCapabilities(camera: Camera, hasBack: Boolean, hasFront: Boolean, zsl: Boolean) {
+    @OptIn(ExperimentalCamera2Interop::class)
+    private fun publishCapabilities(
+        camera: Camera,
+        hasBack: Boolean,
+        hasFront: Boolean,
+        zsl: Boolean,
+        histogramSupported: Boolean
+    ) {
         val info = camera.cameraInfo
         val zoomState = info.zoomState.value
         val minZoom = zoomState?.minZoomRatio ?: 1f
         val maxZoom = zoomState?.maxZoomRatio ?: 1f
         val exposure = info.exposureState
         val supported = exposure.isExposureCompensationSupported
+        val (manualSensor, manualFocus) = runCatching {
+            val c2 = Camera2CameraInfo.from(info)
+            val caps = c2.getCameraCharacteristic(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+                ?: IntArray(0)
+            val hasManualSensor = caps.contains(CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR)
+            val minFocus = c2.getCameraCharacteristic(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE) ?: 0f
+            hasManualSensor to (minFocus > 0f)
+        }.getOrDefault(false to false)
+        val ultraHdrSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+
         _capabilities.value = CameraCapabilities(
             minZoomRatio = minZoom,
             maxZoomRatio = maxZoom,
@@ -222,7 +241,11 @@ class FilmCameraXEngine(
             exposureIndexMin = if (supported) exposure.exposureCompensationRange.lower else 0,
             exposureIndexMax = if (supported) exposure.exposureCompensationRange.upper else 0,
             exposureStepEv = if (supported) exposure.exposureCompensationStep.toFloat() else 0.1f,
-            isZeroShutterLagSupported = zsl
+            isZeroShutterLagSupported = zsl,
+            supportsManualSensor = manualSensor,
+            supportsManualFocus = manualFocus,
+            supportsUltraHdr = ultraHdrSupported,
+            isHistogramSupported = histogramSupported
         )
         _zoomRatio.value = zoomState?.zoomRatio ?: 1f
         _exposureIndex.value = exposure.exposureCompensationIndex

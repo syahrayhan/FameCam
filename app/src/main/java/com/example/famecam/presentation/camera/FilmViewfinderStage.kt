@@ -256,7 +256,8 @@ fun FilmViewfinderStage(
                 )
             }
 
-            val horizonOn = (pro.virtualHorizon || uiState.settings.horizon) && !pro.flatLevel
+            val hasLevelData = uiState.hasOrientationSensor || pro.rollOffset != 0f || pro.pitchOffset != 0f
+            val horizonOn = (pro.virtualHorizon || uiState.settings.horizon) && !pro.flatLevel && hasLevelData
             if (horizonOn) {
                 HorizonLayer(
                     roll = uiState.orientation.rollDegrees + pro.rollOffset,

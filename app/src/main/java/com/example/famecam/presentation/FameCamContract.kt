@@ -122,6 +122,7 @@ data class FameCamUiState(
     // Live telemetry
     val histogram: HistogramData = HistogramData.EMPTY,
     val orientation: DeviceOrientation = DeviceOrientation(),
+    val hasOrientationSensor: Boolean = true,
     val isCapturing: Boolean = false,
     /** Remaining self-timer seconds; 0 when no countdown is running. */
     val countdownSeconds: Int = 0,
@@ -209,7 +210,8 @@ data class FameCamUiState(
         }
 
     val isHistogramVisible: Boolean
-        get() = captureMode == FilmCaptureMode.MANUAL || settings.histogram || isProToolsOpen
+        get() = capabilities.isHistogramSupported &&
+            (captureMode == FilmCaptureMode.MANUAL || settings.histogram || isProToolsOpen)
 
     val isCountingDown: Boolean
         get() = countdownSeconds > 0

@@ -29,6 +29,9 @@ class OrientationSensorManager(context: Context) : SensorLevelProvider, SensorEv
     private val rotationSensor: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
     private val accelerometer: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
 
+    override val isAvailable: Boolean
+        get() = sensorManager != null && (rotationSensor != null || accelerometer != null)
+
     private val _orientation = MutableStateFlow(DeviceOrientation())
     override val orientation: StateFlow<DeviceOrientation> = _orientation.asStateFlow()
 
@@ -89,6 +92,7 @@ class OrientationSensorManager(context: Context) : SensorLevelProvider, SensorEv
 
         val rollDeg = Math.toDegrees(atan2(gx.toDouble(), gy.toDouble())).toFloat()
         val pitchDeg = Math.toDegrees(atan2(gz.toDouble(), sqrt((gx * gx + gy * gy).toDouble()))).toFloat()
+        if (!rollDeg.isFinite() || !pitchDeg.isFinite()) return
         val isFlat = abs(gz) > FLAT_THRESHOLD
 
         if (!hasSample) {
